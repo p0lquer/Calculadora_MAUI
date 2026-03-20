@@ -2,7 +2,7 @@
   <Folder Name="/Solution Items/">
     <File Path=".editorconfig" />
   </Folder>
-  <Project Path="Practica4_Calculadora_CristianBeltre/Practica4_Calculadora_CristianBeltre.csproj">
+  <Project Path="Practica4_Calculadora_CristianBeltre/Practica6_CalculadoraMVVM.csproj">
     <Deploy Solution="Debug|*" />
   </Project>
 </Solution>

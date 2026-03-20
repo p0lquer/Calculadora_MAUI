@@ -1,159 +1,202 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
- xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
- x:Class="Practica4_Calculadora_CristianBeltre.MainPage"
- Title="Calculadora">
+xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+x:Class="Practica6_CalculadoraMVVM.MainPage"
+xmlns:vm="clr-namespace:Practica4_Calculadora_CristianBeltre.ViewModels"
+Title="Calculadora MVVM">
+    <ContentPage.BindingContext>
+        <vm:CalculadoraViewModel/>
+    </ContentPage.BindingContext>
     <Grid Padding="20"
- RowSpacing="10"
- ColumnSpacing="10"
- RowDefinitions="Auto,*,*,*,*,*"
- ColumnDefinitions="*,*,*,*">
+RowSpacing="15"
+ColumnSpacing="15"
+BackgroundColor="#22252D"
+RowDefinitions="2*,*,*,*,*,*"
+ColumnDefinitions="*,*,*,*">
 
-        <!-- Fila 0: Display -->
-        <Frame Grid.Row="0"
- Grid.ColumnSpan="4"
- BackgroundColor="#F5F5F5"
- Padding="15"
- CornerRadius="10"
- Margin="0,0,0,20">
-            <Label x:Name="lblDisplay"
- Text="0"
- FontSize="48"
- HorizontalOptions="End"
- VerticalOptions="Center"
- TextColor="#000000"
- LineBreakMode="NoWrap"/>
-        </Frame>
+        <Border Grid.Row="0" Grid.ColumnSpan="4"
+BackgroundColor="#292D36" 
+                StrokeShape="RoundRectangle 20"
+                StrokeThickness="0"
+                Padding="20"
+                Margin="0,0,0,10">
+            <VerticalStackLayout VerticalOptions="End">
+                <ScrollView MaximumHeightRequest="70" 
+                            VerticalScrollBarVisibility="Default"
+                            Margin="0,0,0,10">
+                    <Label Text="{Binding Historial}"
+                           FontSize="18"
+                           TextColor="#8E8E93"
+                           HorizontalTextAlignment="End"
+                           HorizontalOptions="End"/>
+                </ScrollView>
+                <Label Text="{Binding OperationDisplay}"
+FontSize="28"
+TextColor="#4ECDC4"
+HorizontalOptions="End"
+Margin="0,0,0,5"/>
+                <Label Text="{Binding Display}"
+FontSize="64"
+TextColor="White"
+FontAttributes="Bold"
+HorizontalOptions="End"
+LineBreakMode="TailTruncation"/>
+            </VerticalStackLayout>
+        </Border>
 
-        <!-- Fila 1: C, /, ×, - -->
-        <Button Grid.Row="1" Grid.Column="0"
- Text="C"
- FontSize="24"
- BackgroundColor="#FF6B6B"
- TextColor="White"
- Clicked="OnClearClicked"/>
-
-        <Button Grid.Row="1" Grid.Column="1"
- Text="÷"
- FontSize="24"
- BackgroundColor="#4ECDC4"
- TextColor="White"
- Clicked="OnOperatorClicked"/>
-
-        <Button Grid.Row="1" Grid.Column="2"
- Text="×"
- FontSize="24"
- BackgroundColor="#4ECDC4"
- TextColor="White"
- Clicked="OnOperatorClicked"/>
-
+        <!-- Fila 1 -->
+        <Button Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="3"
+Text="C"
+FontSize="28"
+CornerRadius="20"
+Command="{Binding ClearCommand}"
+BackgroundColor="#FF6B6B"
+TextColor="White"/>
         <Button Grid.Row="1" Grid.Column="3"
- Text="-"
- FontSize="24"
- BackgroundColor="#4ECDC4"
- TextColor="White"
- Clicked="OnOperatorClicked"/>
+Text="÷"
+FontSize="32"
+CornerRadius="20"
+Command="{Binding OperatorCommand}"
+CommandParameter="÷"
+BackgroundColor="#4ECDC4"
+TextColor="#22252D"/>
 
-        <!-- Fila 2: 7, 8, 9, + -->
+        <!-- Fila 2 -->
         <Button Grid.Row="2" Grid.Column="0"
- Text="7"
- FontSize="24"
- BackgroundColor="#95E1D3"
- Clicked="OnNumberClicked"/>
+Text="7"
+FontSize="28"
+CornerRadius="20"
+Command="{Binding NumberCommand}"
+CommandParameter="7"
+BackgroundColor="#292D36"
+TextColor="White"/>
 
         <Button Grid.Row="2" Grid.Column="1"
- Text="8"
- FontSize="24"
- BackgroundColor="#95E1D3"
- Clicked="OnNumberClicked"/>
+Text="8"
+FontSize="28"
+CornerRadius="20"
+Command="{Binding NumberCommand}"
+CommandParameter="8"
+BackgroundColor="#292D36"
+TextColor="White"/>
 
         <Button Grid.Row="2" Grid.Column="2"
- Text="9"
- FontSize="24"
- BackgroundColor="#95E1D3"
- Clicked="OnNumberClicked"/>
+Text="9"
+FontSize="28"
+CornerRadius="20"
+Command="{Binding NumberCommand}"
+CommandParameter="9"
+BackgroundColor="#292D36"
+TextColor="White"/>
 
         <Button Grid.Row="2" Grid.Column="3"
- Text="+"
- FontSize="24"
- BackgroundColor="#4ECDC4"
- TextColor="White"
- Clicked="OnOperatorClicked"/>
+Text="×"
+FontSize="32"
+CornerRadius="20"
+Command="{Binding OperatorCommand}"
+CommandParameter="×"
+BackgroundColor="#4ECDC4"
+TextColor="#22252D"/>
 
-        <!-- Fila 3: 4, 5, 6 -->
+        <!-- Fila 3 -->
         <Button Grid.Row="3" Grid.Column="0"
- Text="4"
- FontSize="24"
- BackgroundColor="#95E1D3"
- Clicked="OnNumberClicked"/>
+Text="4"
+FontSize="28"
+CornerRadius="20"
+Command="{Binding NumberCommand}"
+CommandParameter="4"
+BackgroundColor="#292D36"
+TextColor="White"/>
 
         <Button Grid.Row="3" Grid.Column="1"
- Text="5"
- FontSize="24"
- BackgroundColor="#95E1D3"
- Clicked="OnNumberClicked"/>
+Text="5"
+FontSize="28"
+CornerRadius="20"
+Command="{Binding NumberCommand}"
+CommandParameter="5"
+BackgroundColor="#292D36"
+TextColor="White"/>
 
         <Button Grid.Row="3" Grid.Column="2"
- Text="6"
- FontSize="24"
- BackgroundColor="#95E1D3"
- Clicked="OnNumberClicked"/>
+Text="6"
+FontSize="28"
+CornerRadius="20"
+Command="{Binding NumberCommand}"
+CommandParameter="6"
+BackgroundColor="#292D36"
+TextColor="White"/>
 
-        <!-- Fila 4: 1, 2, 3 -->
+        <Button Grid.Row="3" Grid.Column="3"
+Text="-"
+FontSize="32"
+CornerRadius="20"
+Command="{Binding OperatorCommand}"
+CommandParameter="-"
+BackgroundColor="#4ECDC4"
+TextColor="#22252D"/>
+
+        <!-- Fila 4 -->
         <Button Grid.Row="4" Grid.Column="0"
- Text="1"
- FontSize="24"
- BackgroundColor="#95E1D3"
- Clicked="OnNumberClicked"/>
+Text="1"
+FontSize="28"
+CornerRadius="20"
+Command="{Binding NumberCommand}"
+CommandParameter="1"
+BackgroundColor="#292D36"
+TextColor="White"/>
 
         <Button Grid.Row="4" Grid.Column="1"
- Text="2"
- FontSize="24"
- BackgroundColor="#95E1D3"
- Clicked="OnNumberClicked"/>
+Text="2"
+FontSize="28"
+CornerRadius="20"
+Command="{Binding NumberCommand}"
+CommandParameter="2"
+BackgroundColor="#292D36"
+TextColor="White"/>
 
         <Button Grid.Row="4" Grid.Column="2"
- Text="3"
- FontSize="24"
- BackgroundColor="#95E1D3"
- Clicked="OnNumberClicked"/>
+Text="3"
+FontSize="28"
+CornerRadius="20"
+Command="{Binding NumberCommand}"
+CommandParameter="3"
+BackgroundColor="#292D36"
+TextColor="White"/>
 
-        <!-- Fila 5: 0, ., = -->
-        <Button Grid.Row="5" Grid.Column="0"
- Grid.ColumnSpan="2"
- Text="0"
- FontSize="24"
- BackgroundColor="#95E1D3"
- Clicked="OnNumberClicked"/>
+        <Button Grid.Row="4" Grid.Column="3"
+Text="+"
+FontSize="32"
+CornerRadius="20"
+Command="{Binding OperatorCommand}"
+CommandParameter="+"
+BackgroundColor="#4ECDC4"
+TextColor="#22252D"/>
+
+        <!-- Fila 5 -->
+        <Button Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="2"
+Text="0"
+FontSize="28"
+CornerRadius="20"
+Command="{Binding NumberCommand}"
+CommandParameter="0"
+BackgroundColor="#292D36"
+TextColor="White"/>
 
         <Button Grid.Row="5" Grid.Column="2"
- Text="."
- FontSize="24"
- BackgroundColor="#95E1D3"
- Clicked="OnNumberClicked"/>
+Text="."
+FontSize="32"
+CornerRadius="20"
+Command="{Binding NumberCommand}"
+CommandParameter="."
+BackgroundColor="#292D36"
+TextColor="White"/>
 
-        <!-- Botón = ocupa filas 3-5, columna 3 -->
-        <Button Grid.Row="3" Grid.Column="3"
- Grid.RowSpan="3"
- Text="="
- FontSize="32"
- FontAttributes="Bold"
- BackgroundColor="#0078D4"
- TextColor="White"
- Clicked="OnEqualsClicked"/>
-        <StackLayout>
-            <Label x:Name="lblDisplay1"
- Text="Historial"
- FontSize="48"
- HorizontalOptions="End"
- TextColor="#000000"/>
-
-            <Label x:Name="lblHistorial"
- Text=""
- FontSize="12"
- HorizontalOptions="End"
- TextColor="Gray"
- LineBreakMode="TailTruncation"/>
-        </StackLayout>
+        <Button Grid.Row="5" Grid.Column="3"
+Text="="
+FontSize="32"
+CornerRadius="20"
+Command="{Binding EqualsCommand}"
+BackgroundColor="#FF6B6B"
+TextColor="White"/>
     </Grid>
 </ContentPage>
